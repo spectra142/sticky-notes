@@ -1,4 +1,4 @@
-# Sticky Notes
+# Sticky notes
 
 A pad of sticky notes stuck to the Serpantinum desktop.
 
@@ -35,7 +35,7 @@ Only Serpantinum 2.8.0 or newer. No external programs are needed.
 
 Everything is kept in the plugin's data directory:
 
-- Current note: `~/.local/share/serpantinum/plugin-data/spectra142.sticky-notes/state.json`
+- Current note: `~/.local/share/serpantinum/plugin-data/spectra142.sticky-notes/<widgetId>.json` — one file per pad, so multiple pads keep separate notes.
 - Torn-off notes, with the date and time: `~/.local/share/serpantinum/plugin-data/spectra142.sticky-notes/history.md`
 
 The current note is saved after every edit so it survives a shell restart. Tearing a note appends it to the Markdown history file before clearing the new sheet.

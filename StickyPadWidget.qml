@@ -614,7 +614,7 @@ Widget {
 
     FileView {
         id: stateFile
-        path: plugin.dataDir + "/state.json"
+        path: root.widgetId === "" ? "" : plugin.dataDir + "/" + root.widgetId + ".json"
         preload: true
         atomicWrites: true
         printErrors: false
@@ -696,22 +696,26 @@ Widget {
     // the pad and keep going.
     Item {
         id: hitArea
-        readonly property real dragMargin: root.pressed ? root.sheet * 1.6 : 0
-        x: -dragMargin
-        y: -dragMargin
-        width: root.width + dragMargin * 2
-        height: root.height + dragMargin * 2
+        readonly property real expand: root.isEditing ? 4000 : (root.pressed ? root.sheet * 1.6 : 0)
+        x: -expand
+        y: -expand
+        width: root.width + expand * 2
+        height: root.height + expand * 2
 
         MouseArea {
             id: mouseArea
             anchors.fill: parent
             acceptedButtons: Qt.LeftButton
             hoverEnabled: true
-            enabled: !root.editing && !root.previewMode && !root.tearing && !root.isEditing
+            enabled: !root.editing && !root.previewMode && !root.tearing
             cursorShape: (root.peel > 0.01 || root.isFreeEdge(root.pointerX, root.pointerY))
                 ? Qt.PointingHandCursor : Qt.ArrowCursor
 
             onPressed: mouse => {
+                if (root.isEditing) {
+                    root.saveEditing();
+                    return;
+                }
                 root.pointerX = mouse.x + hitArea.x - root.sheetX;
                 root.pointerY = mouse.y + hitArea.y - root.sheetY;
                 root.lastPointerX = root.pointerX;
@@ -724,6 +728,13 @@ Widget {
             }
             onReleased: root.endGrab()
             onCanceled: root.endGrab()
+        }
+    }
+
+    Connections {
+        target: root.Window.window
+        function onActiveChanged() {
+            if (root.Window.window && !root.Window.window.active && root.isEditing) root.saveEditing();
         }
     }
 
@@ -749,6 +760,9 @@ Widget {
         clip: true
         activeFocusOnPress: true
         onTextChanged: root.onEditorTextChanged()
+        onActiveFocusChanged: {
+            if (!activeFocus && root.isEditing) root.saveEditing();
+        }
         Keys.onEscapePressed: event => {
             root.cancelEditing();
             event.accepted = true;
