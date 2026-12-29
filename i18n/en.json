@@ -1,0 +1,7 @@
+{
+  "name": "Sticky Notes",
+  "description": "A pad of sticky notes on the desktop. Type on a sheet, then peel it off from any side or corner.",
+  "peel_style": "Peel style",
+  "peel_roll": "Roll / curl",
+  "peel_flip": "Flip over the stack"
+}

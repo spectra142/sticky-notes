@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "spectra142.sticky-notes",
+  "name": "@name",
+  "version": "1.0.0",
+  "description": "@description",
+  "authors": ["spectra142"],
+  "license": "MIT",
+  "tags": ["notes", "sticky-notes", "desktop", "productivity"],
+  "serpantinum": ">=2.8.0",
+  "api": 1,
+  "icon": "󰎞",
+  "i18n": "i18n",
+  "permissions": [],
+  "contributes": {
+    "widgets": [
+      {
+        "id": "pad",
+        "name": "@name",
+        "icon": "󰎞",
+        "category": "info",
+        "file": "StickyPadWidget.qml",
+        "defaultWidth": 320,
+        "defaultHeight": 400,
+        "settings": [
+          {
+            "key": "peelStyle",
+            "type": "select",
+            "label": "@peel_style",
+            "default": "roll",
+            "options": [
+              { "value": "roll", "label": "@peel_roll" },
+              { "value": "flip", "label": "@peel_flip" }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
