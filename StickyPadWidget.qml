@@ -529,7 +529,7 @@ Widget {
         onStatusChanged: if (status === ShaderEffect.Error) plugin.log.error("paper shader: " + log)
     }
 
-    // The top sheet, with the curl/peel shader.
+    // The top sheet, with the roll/peel shader.
     Item {
         id: stage
         x: root.stageX
@@ -673,7 +673,7 @@ Widget {
         }
     }
 
-    // The slightly curled bottom-right corner of the resting sheet.
+    // The slightly lifted bottom-right corner of the resting sheet.
     ShaderEffect {
         x: root.sheetX + root.sheet * (1.0 - 0.36)
         y: root.sheetY + root.sheet * (1.0 - 0.36)

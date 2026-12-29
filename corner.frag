@@ -53,7 +53,7 @@ void main() {
         return;
     }
 
-    // Soft shadow cast by the curled corner onto the sheet.
+    // Soft shadow cast by the lifted corner onto the sheet.
     float a = 0.0;
     if (p.x < (1.0 - d)) a = max(a, shadowColor.a * 0.40 * exp(-((1.0 - d) - p.x) * 26.0));
     if (p.y < (1.0 - d)) a = max(a, shadowColor.a * 0.40 * exp(-((1.0 - d) - p.y) * 26.0));

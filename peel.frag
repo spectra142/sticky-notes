@@ -107,7 +107,7 @@ void main() {
     bool sheetAtT = si.x <= si.y + 1e-4;
     bool rollAtT = sheetAtT && (si.x <= rollS0 + 1e-4);
 
-    // Revealed sheet below the curl: only the moving shadow is drawn here.
+    // Revealed sheet below the roll: only the moving shadow is drawn here.
     if (inside && s < rollS0) {
         float dist = rollS0 - s;
         float strength = 0.42 + 0.58 * pp;
@@ -118,7 +118,7 @@ void main() {
         return;
     }
 
-    // The curled roll: we see the back of the sheet on the outside of the curl.
+    // The rolled sheet: we see the back of the paper on the outside of the roll.
     if (rollAtT && s >= rollS0 && s <= rollS1) {
         float v = clamp((s - rollS0) / max(rollH, 1e-4), 0.0, 1.0);
         vec3 col = backColor.rgb * (0.976 + 0.044 * grain);
